@@ -1,0 +1,114 @@
+import React, { useState } from 'react';
+import { predictDiabetes } from '../services/api';
+import ExplanationPanel from '../components/ExplanationPanel.jsx';
+
+const inputRanges = {
+  pregnancies: { min: 0, max: 10, hint: '0 - 10' },
+  glucose: { min: 50, max: 300, hint: '50 - 300 mg/dL' },
+  bp: { min: 50, max: 200, hint: '50 - 200 mmHg' },
+  bmi: { min: 10, max: 80, hint: '10 - 80' },
+  pedigree: { min: 0.0, max: 3.0, hint: '0.0 - 3.0' },
+  age: { min: 1, max: 120, hint: '1 - 120 years' },
+};
+
+function Diabetes() {
+  const [formData, setFormData] = useState({
+    pregnancies: 1,
+    glucose: 100,
+    bp: 70,
+    bmi: 30,
+    pedigree: 0.5,
+    age: 18,
+  });
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [showExplanation, setShowExplanation] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: parseFloat(e.target.value) });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    setResult(null);
+    setShowExplanation(false);
+    try {
+      const response = await predictDiabetes(formData);
+      setResult(response.data);
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Prediction failed');
+    }
+    setLoading(false);
+  };
+
+  const inputFields = [
+    { name: 'pregnancies', label: 'Number of Pregnancies', step: '1' },
+    { name: 'glucose', label: 'Glucose Level', step: '1' },
+    { name: 'bp', label: 'Blood Pressure', step: '1' },
+    { name: 'bmi', label: 'BMI', step: '1' },
+    { name: 'pedigree', label: 'Diabetes Pedigree Function', step: '0.01' },
+    { name: 'age', label: 'Age', step: '1' },
+  ];
+
+  return (
+    <div className="form-section">
+      <h1>Diabetes Prediction</h1>
+      <form onSubmit={handleSubmit}>
+        <div className="form-grid">
+          {inputFields.map((field) => (
+            <div key={field.name} className="form-group">
+              <label>{field.label}</label>
+              <div className="input-wrapper">
+                <input 
+                  type="number" 
+                  step={field.step} 
+                  name={field.name} 
+                  value={formData[field.name]} 
+                  onChange={handleChange}
+                  placeholder={`Enter ${field.label.toLowerCase()}`}
+                />
+              </div>
+              <div className="range-hint">
+                <span>Range: {inputRanges[field.name]?.hint}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button type="submit" className="btn" disabled={loading}>
+          {loading ? 'Analyzing...' : 'Get Result'}
+        </button>
+      </form>
+      {error && <div className="error">{error}</div>}
+      {result && (
+        <>
+          <div className={`result ${result.prediction === 1 ? 'positive' : 'negative'}`}>
+            <div className="result-icon">
+              {result.prediction === 1 ? '⚠️' : '✅'}
+            </div>
+            <h3>{result.result}</h3>
+            <p className="result-message">
+              {result.prediction === 1 
+                ? 'Please consult a healthcare professional for further evaluation.'
+                : 'Continue maintaining a healthy lifestyle and regular check-ups.'}
+            </p>
+            <button className="btn btn-info" onClick={() => setShowExplanation(true)}>
+              Get Health Information
+            </button>
+          </div>
+        </>
+      )}
+      {showExplanation && result && (
+        <ExplanationPanel 
+          disease="diabetes" 
+          prediction={result.prediction} 
+          onClose={() => setShowExplanation(false)} 
+        />
+      )}
+    </div>
+  );
+}
+
+export default Diabetes;
