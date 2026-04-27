@@ -2,6 +2,14 @@ import joblib
 import pickle
 import streamlit as st
 from streamlit_option_menu import option_menu
+import numpy as np
+
+def clip_value(value, min_val, max_val, name):
+    if value < min_val:
+        return min_val, f"Error: {name} value {value} is below valid range [{min_val}-{max_val}]. Please enter a valid value."
+    if value > max_val:
+        return max_val, f"Error: {name} value {value} is above valid range [{min_val}-{max_val}]. Please enter a valid value."
+    return value, ""
 
 cancer_model=pickle.load(open('cancer_model.pkl','rb'))
 diabetes_model=joblib.load(open('diabetes_model.pkl','rb'))
@@ -30,13 +38,28 @@ if selected=='Cancer':
     perimeter=st.number_input('Perimeter',value=60.0,step=0.1)
     concavity=st.number_input('Concavity',value=0.020470, step=0.025)
 
+    errors = []
+    concave, w = clip_value(concave, 0.001, 0.5, 'Concave'); errors.append(w)
+    area, w = clip_value(area, 50, 2500, 'Area'); errors.append(w)
+    radius, w = clip_value(radius, 1, 50, 'Radius'); errors.append(w)
+    perimeter, w = clip_value(perimeter, 10, 400, 'Perimeter'); errors.append(w)
+    concavity, w = clip_value(concavity, 0.001, 0.5, 'Concavity'); errors.append(w)
+
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+    
     result=''
     if st.button('Get result'):
-        cancer_result=cancer_model.predict([[concave,area,radius,perimeter,concavity]])
-        if cancer_result[0]==1:
-            result='You are likely to have cancer. Please see a doctor.'
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result='You do not have cancer.'
+            cancer_result=cancer_model.predict([[concave,area,radius,perimeter,concavity]])
+            if cancer_result[0]==1:
+                result='You are likely to have cancer. Please see a doctor.'
+            else:
+                result='You do not have cancer.'
     st.success(result)
 
 if selected=='Diabetes':
@@ -48,13 +71,28 @@ if selected=='Diabetes':
     pedigree=st.number_input('Diabetes Pedigree Function',min_value=0.2,max_value=2.5,step=0.1,value=0.5)
     age=st.number_input('Age',min_value=0,max_value=100,step=1,value=18)
 
+    errors = []
+    glucose, w = clip_value(glucose, 50, 300, 'Glucose Level'); errors.append(w)
+    bp, w = clip_value(bp, 50, 200, 'Blood Pressure'); errors.append(w)
+    bmi, w = clip_value(bmi, 10, 80, 'BMI'); errors.append(w)
+    pedigree, w = clip_value(pedigree, 0.0, 3.0, 'Pedigree'); errors.append(w)
+    age, w = clip_value(age, 1, 120, 'Age'); errors.append(w)
+
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+    
     result = ''
     if st.button('Get result'):
-        diabetes_result = diabetes_model.predict([[pregnancies,glucose,bp,bmi,pedigree,age]])
-        if diabetes_result[0] == 1:
-            result = 'You are likely to have diabetes. Please see a doctor.'
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result = 'You do not have diabetes.'
+            diabetes_result = diabetes_model.predict([[pregnancies,glucose,bp,bmi,pedigree,age]])
+            if diabetes_result[0] == 1:
+                result = 'You are likely to have diabetes. Please see a doctor.'
+            else:
+                result = 'You do not have diabetes.'
     st.success(result)
 
 if selected=='Heart':
@@ -76,13 +114,26 @@ if selected=='Heart':
     max_heart_rate=st.number_input('Maximum Heart Rate Achieved',value=150,step=1)
     exercise=st.selectbox('Exercise Induced Angina',['Yes','No'])
 
+    errors = []
+    rest_bp, w = clip_value(rest_bp, 70, 250, 'Resting BP'); errors.append(w)
+    cholestrol, w = clip_value(cholestrol, 100, 500, 'Cholesterol'); errors.append(w)
+    max_heart_rate, w = clip_value(max_heart_rate, 50, 250, 'Max Heart Rate'); errors.append(w)
+
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+    
     result = ''
     if st.button('Get result'):
-        heart_result = heart_model.predict([[cp,rest_bp,cholestrol,1 if blood_sugar=='Yes' else 0,0 if ecg=='Normal' else 1,max_heart_rate,1 if exercise=='Yes' else 0]])
-        if heart_result[0] == 1:
-            result = 'You are likely to have a heart disease. Please see a doctor.'
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result = 'Your heart is healthy.'
+            heart_result = heart_model.predict([[cp,rest_bp,cholestrol,1 if blood_sugar=='Yes' else 0,0 if ecg=='Normal' else 1,max_heart_rate,1 if exercise=='Yes' else 0]])
+            if heart_result[0] == 1:
+                result = 'You are likely to have a heart disease. Please see a doctor.'
+            else:
+                result = 'Your heart is healthy.'
     st.success(result)
 
 if selected=='Kidney':
@@ -95,13 +146,26 @@ if selected=='Kidney':
     pbc=st.radio('Pus Cell Count',['abnormal','normal'])
     pcclumps=st.radio('Pus Cell Clumps',['present','not present'])
 
+    errors = []
+    bp, w = clip_value(bp, 40, 200, 'Blood Pressure'); errors.append(w)
+    gravity, w = clip_value(gravity, 1.000, 1.050, 'Specific Gravity'); errors.append(w)
+    albumin, w = clip_value(albumin, 0, 10, 'Albumin'); errors.append(w)
+
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+    
     result = ''
     if st.button('Get result'):
-        kidney_result = kidney_model.predict([[bp,gravity,albumin,sugar,1 if rbc=='abnormal' else 0,1 if pbc=='abnormal' else 1,1 if pcclumps=='present' else 0]])
-        if kidney_result[0] == 1:
-            result = 'You are likely to have a kidney disease. Please see a doctor.'
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result = 'Your kidney is healthy.'
+            kidney_result = kidney_model.predict([[bp,gravity,albumin,sugar,1 if rbc=='abnormal' else 0,1 if pbc=='abnormal' else 0,1 if pcclumps=='present' else 0]])
+            if kidney_result[0] == 1:
+                result = 'You are likely to have a kidney disease. Please see a doctor.'
+            else:
+                result = 'Your kidney is healthy.'
     st.success(result)
 
 
@@ -115,14 +179,30 @@ if selected=='Liver':
     albumin=st.number_input('Albumin',value=2.7,step=0.1)
     agratio=st.number_input('Albumin to Globulin ratio',value=3.9,step=0.1)
 
+    errors = []
+    total_bilirubin, w = clip_value(total_bilirubin, 0.1, 10.0, 'Total Bilirubin'); errors.append(w)
+    direct_bilirubin, w = clip_value(direct_bilirubin, 0.0, 5.0, 'Direct Bilirubin'); errors.append(w)
+    alkeline, w = clip_value(alkeline, 10, 300, 'Alkaline Phosphotase'); errors.append(w)
+    alamine, w = clip_value(alamine, 5, 200, 'Alamine Aminotransferase'); errors.append(w)
+    protein, w = clip_value(protein, 2.0, 12.0, 'Total Protein'); errors.append(w)
+    albumin, w = clip_value(albumin, 1.0, 7.0, 'Albumin'); errors.append(w)
+    agratio, w = clip_value(agratio, 0.5, 4.0, 'A/G Ratio'); errors.append(w)
 
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+    
     result = ''
     if st.button('Get result'):
-        liver_result = liver_model.predict([[total_bilirubin, direct_bilirubin, alkeline, alamine, protein, albumin, agratio]])
-        if liver_result[0] == 1:
-            result = 'You are likely to have a liver disease. Please see a doctor.'
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result = 'Your liver is healthy.'
+            liver_result = liver_model.predict([[total_bilirubin, direct_bilirubin, alkeline, alamine, protein, albumin, agratio]])
+            if liver_result[0] == 1:
+                result = 'You are likely to have a liver disease. Please see a doctor.'
+            else:
+                result = 'Your liver is healthy.'
     st.success(result)
 
 
@@ -197,19 +277,37 @@ if selected=='Parkinsons':
     with col2:
         PPE = st.number_input('PPE',value=0.210302,step=0.025)
 
-    # code for Prediction
+    errors = []
+    fo, w = clip_value(fo, 50, 400, 'MDVP:Fo'); errors.append(w)
+    fhi, w = clip_value(fhi, 50, 500, 'MDVP:Fhi'); errors.append(w)
+    flo, w = clip_value(flo, 50, 300, 'MDVP:Flo'); errors.append(w)
+    Jitter_percent, w = clip_value(Jitter_percent, 0.0, 0.1, 'Jitter(%)'); errors.append(w)
+    HNR, w = clip_value(HNR, 5, 40, 'HNR'); errors.append(w)
+    spread1, w = clip_value(spread1, -10, 0, 'spread1'); errors.append(w)
+    spread2, w = clip_value(spread2, 0, 1, 'spread2'); errors.append(w)
+    D2, w = clip_value(D2, 1, 4, 'D2'); errors.append(w)
+    PPE, w = clip_value(PPE, 0, 1, 'PPE'); errors.append(w)
+
+    has_errors = any(e for e in errors)
+    for e in errors:
+        if e:
+            st.error(e)
+
     result = ''
 
     # creating a button for Prediction
     if st.button("Get Result"):
-        parkinsons_prediction = parkinsons_model.predict([[fo, fhi, flo, Jitter_percent, Jitter_Abs, RAP, PPQ, DDP,
-                                                           Shimmer, Shimmer_dB, APQ3, APQ5, APQ, DDA, NHR, HNR, RPDE,
-                                                           DFA, spread1, spread2, D2, PPE]])
-
-        if (parkinsons_prediction[0] == 1):
-            result = "You are likely to have Parkinson's disease. Please see a doctor"
+        if has_errors:
+            st.error('Please fix the errors above before getting a result.')
         else:
-            result = "You do not have Parkinson's disease"
+            parkinsons_prediction = parkinsons_model.predict([[fo, fhi, flo, Jitter_percent, Jitter_Abs, RAP, PPQ, DDP,
+                                                               Shimmer, Shimmer_dB, APQ3, APQ5, APQ, DDA, NHR, HNR, RPDE,
+                                                               DFA, spread1, spread2, D2, PPE]])
+
+            if (parkinsons_prediction[0] == 1):
+                result = "You are likely to have Parkinson's disease. Please see a doctor"
+            else:
+                result = "You do not have Parkinson's disease"
 
     st.success(result)
 
