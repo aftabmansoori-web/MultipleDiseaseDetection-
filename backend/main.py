@@ -60,6 +60,8 @@ class DiabetesInput(BaseModel):
 
 
 class HeartInput(BaseModel):
+    age: int
+    sex: int
     chest_pain: int
     rest_bp: float
     cholesterol: float
@@ -67,6 +69,10 @@ class HeartInput(BaseModel):
     ecg: int
     max_heart_rate: float
     exercise: int
+    oldpeak: float
+    slope: int
+    ca: float
+    thal: int
 
 
 class KidneyInput(BaseModel):
@@ -80,13 +86,15 @@ class KidneyInput(BaseModel):
 
 
 class LiverInput(BaseModel):
+    age: int
     total_bilirubin: float
     direct_bilirubin: float
-    alkeline: float
-    alamine: float
     protein: float
     albumin: float
     agratio: float
+    sgpt: float
+    sgot: float
+    alkphos: float
 
 
 class ParkinsonsInput(BaseModel):
@@ -163,6 +171,8 @@ def predict_heart(data: HeartInput):
     try:
         import pandas as pd
         features_df = pd.DataFrame([{
+            'age': data.age,
+            'sex': data.sex,
             'chest_pain': data.chest_pain,
             'rest_bp': data.rest_bp,
             'cholesterol': data.cholesterol,
@@ -170,6 +180,10 @@ def predict_heart(data: HeartInput):
             'ecg': data.ecg,
             'max_heart_rate': data.max_heart_rate,
             'exercise': data.exercise,
+            'oldpeak': data.oldpeak,
+            'slope': data.slope,
+            'ca': data.ca,
+            'thal': data.thal,
         }])
         features_scaled = heart_scaler.transform(features_df)
         prediction = heart_model.predict(features_scaled)[0]
@@ -205,13 +219,15 @@ def predict_liver(data: LiverInput):
     try:
         import pandas as pd
         features_df = pd.DataFrame([{
+            'age': data.age,
             'total_bilirubin': data.total_bilirubin,
             'direct_bilirubin': data.direct_bilirubin,
-            'alkeline': data.alkeline,
-            'alamine': data.alamine,
             'protein': data.protein,
             'albumin': data.albumin,
             'agratio': data.agratio,
+            'sgpt': data.sgpt,
+            'sgot': data.sgot,
+            'alkphos': data.alkphos,
         }])
         features_scaled = liver_scaler.transform(features_df)
         prediction = liver_model.predict(features_scaled)[0]

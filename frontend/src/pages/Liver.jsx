@@ -3,24 +3,28 @@ import { predictLiver } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  total_bilirubin: { min: 0.1, max: 20, hint: '0.1 - 20 mg/dL' },
-  direct_bilirubin: { min: 0.0, max: 10, hint: '0.0 - 10 mg/dL' },
-  alkeline: { min: 20, max: 300, hint: '20 - 300 IU/L' },
-  alamine: { min: 5, max: 200, hint: '5 - 200 IU/L' },
-  protein: { min: 4, max: 10, hint: '4 - 10 g/dL' },
-  albumin: { min: 2, max: 6, hint: '2 - 6 g/dL' },
-  agratio: { min: 0.5, max: 3.0, hint: '0.5 - 3.0' },
+  age: { min: 4, max: 90, hint: '4 - 90 years' },
+  total_bilirubin: { min: 0.4, max: 75, hint: '0.4 - 75 mg/dL' },
+  direct_bilirubin: { min: 0.1, max: 19.7, hint: '0.1 - 19.7 mg/dL' },
+  protein: { min: 63, max: 2110, hint: '63 - 2110 g/dL' },
+  albumin: { min: 10, max: 2000, hint: '10 - 2000 g/dL' },
+  agratio: { min: 10, max: 4929, hint: '10 - 4929' },
+  sgpt: { min: 2.7, max: 9.6, hint: '2.7 - 9.6 IU/L' },
+  sgot: { min: 0.9, max: 5.5, hint: '0.9 - 5.5 IU/L' },
+  alkphos: { min: 0.3, max: 2.8, hint: '0.3 - 2.8 IU/L' },
 };
 
 function Liver() {
   const [formData, setFormData] = useState({
-    total_bilirubin: 1.0,
-    direct_bilirubin: 0.3,
-    alkeline: 80,
-    alamine: 25,
-    protein: 6.5,
-    albumin: 4.0,
-    agratio: 1.2,
+    age: 45,
+    total_bilirubin: 3.30,
+    direct_bilirubin: 1.49,
+    protein: 290.58,
+    albumin: 80.71,
+    agratio: 109.91,
+    sgpt: 6.48,
+    sgot: 3.14,
+    alkphos: 0.95,
   });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -63,6 +67,13 @@ function Liver() {
       <form onSubmit={handleSubmit}>
         <div className="form-grid">
           <div className="form-group">
+            <label>Age</label>
+            <div className="input-wrapper">
+              <input type="number" name="age" value={formData.age} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.age.hint}</span></div>
+          </div>
+          <div className="form-group">
             <label>Total Bilirubin</label>
             <div className="input-wrapper">
               <input type="number" step="0.1" name="total_bilirubin" value={formData.total_bilirubin} onChange={handleChange} />
@@ -75,20 +86,6 @@ function Liver() {
               <input type="number" step="0.1" name="direct_bilirubin" value={formData.direct_bilirubin} onChange={handleChange} />
             </div>
             <div className="range-hint"><span>Range: {inputRanges.direct_bilirubin.hint}</span></div>
-          </div>
-          <div className="form-group">
-            <label>Alkaline Phosphatase</label>
-            <div className="input-wrapper">
-              <input type="number" step="1" name="alkeline" value={formData.alkeline} onChange={handleChange} />
-            </div>
-            <div className="range-hint"><span>Range: {inputRanges.alkeline.hint}</span></div>
-          </div>
-          <div className="form-group">
-            <label>Alamine Aminotransferase</label>
-            <div className="input-wrapper">
-              <input type="number" step="1" name="alamine" value={formData.alamine} onChange={handleChange} />
-            </div>
-            <div className="range-hint"><span>Range: {inputRanges.alamine.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Total Proteins</label>
@@ -110,6 +107,27 @@ function Liver() {
               <input type="number" step="0.1" name="agratio" value={formData.agratio} onChange={handleChange} />
             </div>
             <div className="range-hint"><span>Range: {inputRanges.agratio.hint}</span></div>
+          </div>
+          <div className="form-group">
+            <label>SGPT (ALT)</label>
+            <div className="input-wrapper">
+              <input type="number" step="1" name="sgpt" value={formData.sgpt} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.sgpt.hint}</span></div>
+          </div>
+          <div className="form-group">
+            <label>SGOT (AST)</label>
+            <div className="input-wrapper">
+              <input type="number" step="1" name="sgot" value={formData.sgot} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.sgot.hint}</span></div>
+          </div>
+          <div className="form-group">
+            <label>Alkaline Phosphatase</label>
+            <div className="input-wrapper">
+              <input type="number" step="1" name="alkphos" value={formData.alkphos} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.alkphos.hint}</span></div>
           </div>
         </div>
         <button type="submit" className="btn" disabled={loading}>

@@ -3,20 +3,20 @@ import { predictCancer } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  concave: { min: 0.001, max: 0.5, hint: '0.001 - 0.5' },
-  area: { min: 50, max: 2500, hint: '50 - 2500' },
-  radius: { min: 1, max: 50, hint: '1 - 50' },
-  perimeter: { min: 10, max: 400, hint: '10 - 400' },
-  concavity: { min: 0.001, max: 0.5, hint: '0.001 - 0.5' },
+  concave: { min: 7, max: 28, hint: '7 - 28' },
+  area: { min: 10, max: 39, hint: '10 - 39' },
+  radius: { min: 44, max: 189, hint: '44 - 189' },
+  perimeter: { min: 144, max: 2501, hint: '144 - 2501' },
+  concavity: { min: 0.05, max: 0.16, hint: '0.05 - 0.16' },
 };
 
 function Cancer() {
   const [formData, setFormData] = useState({
-    concave: 0.012,
-    area: 500.0,
-    radius: 10.0,
-    perimeter: 60.0,
-    concavity: 0.02047,
+    concave: 14.13,
+    area: 19.29,
+    radius: 91.97,
+    perimeter: 654.89,
+    concavity: 0.10,
   });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);

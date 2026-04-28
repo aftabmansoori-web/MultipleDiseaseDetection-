@@ -3,21 +3,36 @@ import { predictHeart } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  chest_pain: { min: 0, max: 3, hint: '0-3' },
-  rest_bp: { min: 90, max: 200, hint: '90-200 mmHg' },
-  cholesterol: { min: 100, max: 400, hint: '100-400 mg/dL' },
-  max_heart_rate: { min: 60, max: 220, hint: '60-220 bpm' },
+  age: { min: 29, max: 77, hint: '29 - 77 years' },
+  sex: { min: 0, max: 1, hint: '0 = Female, 1 = Male' },
+  chest_pain: { min: 1, max: 4, hint: '1-4' },
+  rest_bp: { min: 94, max: 200, hint: '94-200 mmHg' },
+  cholesterol: { min: 126, max: 564, hint: '126-564 mg/dL' },
+  blood_sugar: { min: 0, max: 1, hint: '0 = No, 1 = Yes' },
+  ecg: { min: 0, max: 2, hint: '0-2' },
+  max_heart_rate: { min: 71, max: 202, hint: '71-202 bpm' },
+  exercise: { min: 0, max: 1, hint: '0 = No, 1 = Yes' },
+  oldpeak: { min: 0, max: 6.2, hint: '0 - 6.2 mm' },
+  slope: { min: 1, max: 3, hint: '1-3' },
+  ca: { min: 0, max: 3, hint: '0-3' },
+  thal: { min: 3, max: 7, hint: '3-7' },
 };
 
 function Heart() {
   const [formData, setFormData] = useState({
-    chest_pain: 0,
-    rest_bp: 120,
-    cholesterol: 200,
+    age: 55,
+    sex: 1,
+    chest_pain: 3,
+    rest_bp: 132,
+    cholesterol: 247,
     blood_sugar: 0,
-    ecg: 0,
+    ecg: 1,
     max_heart_rate: 150,
     exercise: 0,
+    oldpeak: 1.1,
+    slope: 2,
+    ca: 1,
+    thal: 5,
   });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -60,6 +75,20 @@ function Heart() {
       <form onSubmit={handleSubmit}>
         <div className="form-grid">
           <div className="form-group">
+            <label>Age</label>
+            <div className="input-wrapper">
+              <input type="number" name="age" value={formData.age} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.age.hint}</span></div>
+          </div>
+          <div className="form-group">
+            <label>Sex</label>
+            <select name="sex" value={formData.sex} onChange={handleChange}>
+              <option value={0}>Female</option>
+              <option value={1}>Male</option>
+            </select>
+          </div>
+          <div className="form-group">
             <label>Chest Pain Type</label>
             <select name="chest_pain" value={formData.chest_pain} onChange={handleChange}>
               <option value={0}>Typical Angina</option>
@@ -87,10 +116,10 @@ function Heart() {
             </div>
           </div>
           <div className="form-group">
-            <label>Fasting Blood Sugar {'<'} 120 mg/dl</label>
+            <label>Fasting Blood Sugar</label>
             <select name="blood_sugar" value={formData.blood_sugar} onChange={handleChange}>
-              <option value={1}>Yes</option>
               <option value={0}>No</option>
+              <option value={1}>Yes</option>
             </select>
           </div>
           <div className="form-group">
@@ -114,6 +143,39 @@ function Heart() {
             <select name="exercise" value={formData.exercise} onChange={handleChange}>
               <option value={0}>No</option>
               <option value={1}>Yes</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label>ST Depression (Oldpeak)</label>
+            <div className="input-wrapper">
+              <input type="number" step="0.1" name="oldpeak" value={formData.oldpeak} onChange={handleChange} />
+            </div>
+            <div className="range-hint"><span>Range: {inputRanges.oldpeak.hint}</span></div>
+          </div>
+          <div className="form-group">
+            <label>ST Segment Slope</label>
+            <select name="slope" value={formData.slope} onChange={handleChange}>
+              <option value={0}>Flat</option>
+              <option value={1}>Up-sloping</option>
+              <option value={2}>Down-sloping</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label>Major Vessels (Ca)</label>
+            <select name="ca" value={formData.ca} onChange={handleChange}>
+              <option value={0}>0</option>
+              <option value={1}>1</option>
+              <option value={2}>2</option>
+              <option value={3}>3</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label>Thalassemia</label>
+            <select name="thal" value={formData.thal} onChange={handleChange}>
+              <option value={0}>Normal</option>
+              <option value={1}>Fixed Defect</option>
+              <option value={2}>Reversible Defect</option>
+              <option value={3}>Not known</option>
             </select>
           </div>
         </div>

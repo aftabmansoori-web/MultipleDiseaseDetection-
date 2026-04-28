@@ -3,12 +3,12 @@ import { predictDiabetes } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  pregnancies: { min: 0, max: 10, hint: '0 - 10' },
-  glucose: { min: 50, max: 300, hint: '50 - 300 mg/dL' },
-  bp: { min: 50, max: 200, hint: '50 - 200 mmHg' },
-  bmi: { min: 10, max: 80, hint: '10 - 80' },
-  pedigree: { min: 0.0, max: 3.0, hint: '0.0 - 3.0' },
-  age: { min: 1, max: 120, hint: '1 - 120 years' },
+  pregnancies: { min: 0, max: 17, hint: '0 - 17' },
+  glucose: { min: 44, max: 199, hint: '44 - 199 mg/dL' },
+  bp: { min: 24, max: 122, hint: '24 - 122 mmHg' },
+  bmi: { min: 18, max: 67, hint: '18 - 67' },
+  pedigree: { min: 0.08, max: 2.42, hint: '0.08 - 2.42' },
+  age: { min: 21, max: 81, hint: '21 - 81 years' },
 };
 
 function Diabetes() {
