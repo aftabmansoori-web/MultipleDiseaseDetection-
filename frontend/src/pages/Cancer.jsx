@@ -33,12 +33,23 @@ function Cancer() {
     setError('');
     setResult(null);
     setShowExplanation(false);
-    try {
-      const response = await predictCancer(formData);
-      setResult(response.data);
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Prediction failed');
+    
+    let retries = 3;
+    let lastError = 'Prediction failed';
+    
+    while (retries > 0) {
+      try {
+        const response = await predictCancer(formData);
+        setResult(response.data);
+        setLoading(false);
+        return;
+      } catch (err) {
+        retries--;
+        if (retries > 0) await new Promise(r => setTimeout(r, 500));
+        lastError = err.response?.data?.detail || 'Connection error';
+      }
     }
+    setError(lastError);
     setLoading(false);
   };
 

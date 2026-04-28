@@ -71,9 +71,18 @@ body {
 .close-btn:hover { background: var(--danger); }
 
 .info-section { margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border-radius: 0.5rem; }
-.info-section h4 { color: var(--primary); margin-bottom: 0.5rem; }
+.info-section h4 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem; }
 .info-section p, .info-section ul { color: var(--text-secondary); line-height: 1.6; }
-.info-section li { margin-left: 1.5rem; margin-bottom: 0.25rem; }
+.info-section li { margin-left: 1.5rem; margin-bottom: 0.5rem; }
+
+.info-section.facts { background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.05)); border-left: 3px solid var(--primary); }
+.info-section.facts h4 { color: #60a5fa; }
+
+.info-section.diet { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05)); border-left: 3px solid #10b981; }
+.info-section.diet h4 { color: #34d399; }
+
+.info-section.exercise { background: linear-gradient(135deg, rgba(251, 146, 60, 0.15), rgba(251, 146, 60, 0.05)); border-left: 3px solid #fb923c; }
+.info-section.exercise h4 { color: #fb923c; }
 
 .ranges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
 .range-item { background: var(--bg-secondary); padding: 0.5rem 0.75rem; border-radius: 0.375rem; display: flex; flex-direction: column; }

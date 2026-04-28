@@ -2,6 +2,16 @@ import React, { useState } from 'react';
 import { predictKidney } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
+const inputRanges = {
+  bp: { min: 50, max: 200, hint: '50 - 200 mmHg' },
+  gravity: { min: 1.0, max: 1.03, hint: '1.000 - 1.030' },
+  albumin: { min: 0, max: 5, hint: '0 - 5 (g/dL)' },
+  sugar: { min: 0, max: 5, hint: '0 - 5' },
+  rbc: { min: 0, max: 1, hint: '0 = Normal, 1 = Abnormal' },
+  pbc: { min: 0, max: 1, hint: '0 = Normal, 1 = Abnormal' },
+  pcclumps: { min: 0, max: 1, hint: '0 = Not Present, 1 = Present' },
+};
+
 function Kidney() {
   const [formData, setFormData] = useState({
     bp: 80,
@@ -27,12 +37,23 @@ function Kidney() {
     setError('');
     setResult(null);
     setShowExplanation(false);
-    try {
-      const response = await predictKidney(formData);
-      setResult(response.data);
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Prediction failed');
+    
+    let retries = 3;
+    let lastError = 'Prediction failed';
+    
+    while (retries > 0) {
+      try {
+        const response = await predictKidney(formData);
+        setResult(response.data);
+        setLoading(false);
+        return;
+      } catch (err) {
+        retries--;
+        if (retries > 0) await new Promise(r => setTimeout(r, 500));
+        lastError = err.response?.data?.detail || 'Connection error';
+      }
     }
+    setError(lastError);
     setLoading(false);
   };
 
@@ -46,24 +67,28 @@ function Kidney() {
             <div className="input-wrapper">
               <input type="number" step="1" name="bp" value={formData.bp} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.bp.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Specific Gravity</label>
             <div className="input-wrapper">
               <input type="number" step="0.001" name="gravity" value={formData.gravity} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.gravity.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Albumin</label>
             <div className="input-wrapper">
               <input type="number" step="1" name="albumin" value={formData.albumin} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.albumin.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Sugar</label>
             <div className="input-wrapper">
               <input type="number" step="1" name="sugar" value={formData.sugar} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.sugar.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Red Blood Cells</label>

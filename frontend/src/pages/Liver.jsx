@@ -2,6 +2,16 @@ import React, { useState } from 'react';
 import { predictLiver } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
+const inputRanges = {
+  total_bilirubin: { min: 0.1, max: 20, hint: '0.1 - 20 mg/dL' },
+  direct_bilirubin: { min: 0.0, max: 10, hint: '0.0 - 10 mg/dL' },
+  alkeline: { min: 20, max: 300, hint: '20 - 300 IU/L' },
+  alamine: { min: 5, max: 200, hint: '5 - 200 IU/L' },
+  protein: { min: 4, max: 10, hint: '4 - 10 g/dL' },
+  albumin: { min: 2, max: 6, hint: '2 - 6 g/dL' },
+  agratio: { min: 0.5, max: 3.0, hint: '0.5 - 3.0' },
+};
+
 function Liver() {
   const [formData, setFormData] = useState({
     total_bilirubin: 1.0,
@@ -27,12 +37,23 @@ function Liver() {
     setError('');
     setResult(null);
     setShowExplanation(false);
-    try {
-      const response = await predictLiver(formData);
-      setResult(response.data);
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Prediction failed');
+    
+    let retries = 3;
+    let lastError = 'Prediction failed';
+    
+    while (retries > 0) {
+      try {
+        const response = await predictLiver(formData);
+        setResult(response.data);
+        setLoading(false);
+        return;
+      } catch (err) {
+        retries--;
+        if (retries > 0) await new Promise(r => setTimeout(r, 500));
+        lastError = err.response?.data?.detail || 'Connection error';
+      }
     }
+    setError(lastError);
     setLoading(false);
   };
 
@@ -46,42 +67,49 @@ function Liver() {
             <div className="input-wrapper">
               <input type="number" step="0.1" name="total_bilirubin" value={formData.total_bilirubin} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.total_bilirubin.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Direct Bilirubin</label>
             <div className="input-wrapper">
               <input type="number" step="0.1" name="direct_bilirubin" value={formData.direct_bilirubin} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.direct_bilirubin.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Alkaline Phosphatase</label>
             <div className="input-wrapper">
               <input type="number" step="1" name="alkeline" value={formData.alkeline} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.alkeline.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Alamine Aminotransferase</label>
             <div className="input-wrapper">
               <input type="number" step="1" name="alamine" value={formData.alamine} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.alamine.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Total Proteins</label>
             <div className="input-wrapper">
               <input type="number" step="0.1" name="protein" value={formData.protein} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.protein.hint}</span></div>
           </div>
           <div className="form-group">
             <label>Albumin</label>
             <div className="input-wrapper">
               <input type="number" step="0.1" name="albumin" value={formData.albumin} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.albumin.hint}</span></div>
           </div>
           <div className="form-group">
             <label>A/G Ratio</label>
             <div className="input-wrapper">
               <input type="number" step="0.1" name="agratio" value={formData.agratio} onChange={handleChange} />
             </div>
+            <div className="range-hint"><span>Range: {inputRanges.agratio.hint}</span></div>
           </div>
         </div>
         <button type="submit" className="btn" disabled={loading}>

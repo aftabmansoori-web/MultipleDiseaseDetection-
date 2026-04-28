@@ -245,7 +245,7 @@ function ExplanationPanel({ disease, prediction, onClose }) {
               </div>
             </div>
 
-            <div className="info-section">
+            <div className="info-section facts">
               <h4>🔬 Key Facts About {info.name}</h4>
               <ul>
                 {info.facts.map((fact, i) => (
@@ -254,7 +254,7 @@ function ExplanationPanel({ disease, prediction, onClose }) {
               </ul>
             </div>
 
-            <div className="info-sectionDiet recommendations">
+            <div className="info-section diet">
               <h4>🥗 Recommended Diet Plan</h4>
               <ul>
                 {info.positiveDiet.map((item, i) => (
@@ -263,7 +263,7 @@ function ExplanationPanel({ disease, prediction, onClose }) {
               </ul>
             </div>
 
-            <div className="info-section">
+            <div className="info-section exercise">
               <h4>🏃 Exercise Recommendations</h4>
               <ul>
                 {info.positiveExercise.map((item, i) => (
@@ -274,7 +274,7 @@ function ExplanationPanel({ disease, prediction, onClose }) {
           </>
         ) : (
           <div className="info-section">
-            <h4>Great News!</h4>
+            <h4>Great News! 🎉</h4>
             <p>Your results are negative. Keep up the healthy lifestyle!</p>
             <div className="info-section">
               <h4>📋 Normal Reference Ranges</h4>
@@ -287,7 +287,7 @@ function ExplanationPanel({ disease, prediction, onClose }) {
                 ))}
               </div>
             </div>
-            <div className="info-section">
+            <div className="info-section diet">
               <h4>💪 Stay Healthy</h4>
               <ul>
                 {info.positiveDiet.slice(0, 4).map((item, i) => (

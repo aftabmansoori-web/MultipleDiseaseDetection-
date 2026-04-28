@@ -35,12 +35,26 @@ function Diabetes() {
     setError('');
     setResult(null);
     setShowExplanation(false);
-    try {
-      const response = await predictDiabetes(formData);
-      setResult(response.data);
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Prediction failed');
+    
+    let retries = 3;
+    let lastError = 'Prediction failed. Please try again.';
+    
+    while (retries > 0) {
+      try {
+        const response = await predictDiabetes(formData);
+        setResult(response.data);
+        setLoading(false);
+        return;
+      } catch (err) {
+        retries--;
+        lastError = err.response?.data?.detail || 'Connection error. Retrying...';
+        if (retries > 0) {
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+      }
     }
+    
+    setError(lastError);
     setLoading(false);
   };
 

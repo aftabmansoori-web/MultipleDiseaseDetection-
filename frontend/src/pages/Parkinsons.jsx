@@ -2,6 +2,31 @@ import React, { useState } from 'react';
 import { predictParkinsons } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
+const inputRanges = {
+  fo: { hint: '80 - 270 Hz' },
+  fhi: { hint: '100 - 450 Hz' },
+  flo: { hint: '40 - 200 Hz' },
+  jitter_percent: { hint: '0.002 - 0.05' },
+  jitter_abs: { hint: '0.00001 - 0.0001' },
+  rap: { hint: '0.001 - 0.05' },
+  ppq: { hint: '0.001 - 0.05' },
+  ddp: { hint: '0.005 - 0.15' },
+  shimmer: { hint: '0.01 - 0.35' },
+  shimmer_db: { hint: '-40 - -20 dB' },
+  apq3: { hint: '0.01 - 0.35' },
+  apq5: { hint: '0.01 - 0.35' },
+  apq: { hint: '0.01 - 0.35' },
+  dda: { hint: '0.005 - 0.4' },
+  nhr: { hint: '0.01 - 0.5' },
+  hnr: { hint: '8 - 40' },
+  rpde: { hint: '0.2 - 0.9' },
+  dfa: { hint: '0.5 - 0.95' },
+  spread1: { hint: '-7 - -1.5' },
+  spread2: { hint: '0.05 - 0.7' },
+  d2: { hint: '1.5 - 4.0' },
+  ppe: { hint: '0.05 - 0.5' },
+};
+
 function Parkinsons() {
   const [formData, setFormData] = useState({
     fo: 199.105, fhi: 206.896, flo: 192.055, jitter_percent: 0.009,
@@ -25,12 +50,23 @@ function Parkinsons() {
     setError('');
     setResult(null);
     setShowExplanation(false);
-    try {
-      const response = await predictParkinsons(formData);
-      setResult(response.data);
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Prediction failed');
+    
+    let retries = 3;
+    let lastError = 'Prediction failed';
+    
+    while (retries > 0) {
+      try {
+        const response = await predictParkinsons(formData);
+        setResult(response.data);
+        setLoading(false);
+        return;
+      } catch (err) {
+        retries--;
+        if (retries > 0) await new Promise(r => setTimeout(r, 500));
+        lastError = err.response?.data?.detail || 'Connection error';
+      }
     }
+    setError(lastError);
     setLoading(false);
   };
 
@@ -73,6 +109,7 @@ function Parkinsons() {
               <div className="input-wrapper">
                 <input type="number" step={field.step} name={field.name} value={formData[field.name]} onChange={handleChange} />
               </div>
+              <div className="range-hint"><span>Range: {inputRanges[field.name].hint}</span></div>
             </div>
           ))}
         </div>
@@ -83,6 +120,7 @@ function Parkinsons() {
               <div className="input-wrapper">
                 <input type="number" step={field.step} name={field.name} value={formData[field.name]} onChange={handleChange} />
               </div>
+              <div className="range-hint"><span>Range: {inputRanges[field.name].hint}</span></div>
             </div>
           ))}
         </div>
