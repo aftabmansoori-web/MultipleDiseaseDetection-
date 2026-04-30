@@ -3,7 +3,7 @@ import logging
 from dotenv import load_dotenv
 import joblib
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import HTTPException
 
@@ -43,83 +43,83 @@ parkinsons_scaler = joblib.load(open(os.path.join('backend', 'parkinsons_scaler.
 
 
 class CancerInput(BaseModel):
-    concave: float
-    area: float
-    radius: float
-    perimeter: float
-    concavity: float
+    concave: float = Field(ge=7, le=28)
+    area: float = Field(ge=10, le=39)
+    radius: float = Field(ge=44, le=189)
+    perimeter: float = Field(ge=144, le=2501)
+    concavity: float = Field(ge=0.05, le=0.16)
 
 
 class DiabetesInput(BaseModel):
-    pregnancies: int
-    glucose: float
-    bp: float
-    bmi: float
-    pedigree: float
-    age: int
+    pregnancies: int = Field(ge=0, le=17)
+    glucose: float = Field(ge=44, le=199)
+    bp: float = Field(ge=24, le=122)
+    bmi: float = Field(ge=18, le=67)
+    pedigree: float = Field(ge=0.08, le=2.42)
+    age: int = Field(ge=21, le=81)
 
 
 class HeartInput(BaseModel):
-    age: int
-    sex: int
-    chest_pain: int
-    rest_bp: float
-    cholesterol: float
-    blood_sugar: int
-    ecg: int
-    max_heart_rate: float
-    exercise: int
-    oldpeak: float
-    slope: int
-    ca: float
-    thal: int
+    age: int = Field(ge=29, le=77)
+    sex: int = Field(ge=0, le=1)
+    chest_pain: int = Field(ge=1, le=4)
+    rest_bp: float = Field(ge=94, le=200)
+    cholesterol: float = Field(ge=126, le=564)
+    blood_sugar: int = Field(ge=0, le=1)
+    ecg: int = Field(ge=0, le=2)
+    max_heart_rate: float = Field(ge=71, le=202)
+    exercise: int = Field(ge=0, le=1)
+    oldpeak: float = Field(ge=0, le=6.2)
+    slope: int = Field(ge=1, le=3)
+    ca: float = Field(ge=0, le=3)
+    thal: int = Field(ge=3, le=7)
 
 
 class KidneyInput(BaseModel):
-    bp: float
-    gravity: float
-    albumin: float
-    sugar: float
-    rbc: int
-    pbc: int
-    pcclumps: int
+    bp: float = Field(ge=50, le=200)
+    gravity: float = Field(ge=1.0, le=1.03)
+    albumin: float = Field(ge=0, le=5)
+    sugar: float = Field(ge=0, le=5)
+    rbc: int = Field(ge=0, le=1)
+    pbc: int = Field(ge=0, le=1)
+    pcclumps: int = Field(ge=0, le=1)
 
 
 class LiverInput(BaseModel):
-    age: int
-    total_bilirubin: float
-    direct_bilirubin: float
-    protein: float
-    albumin: float
-    agratio: float
-    sgpt: float
-    sgot: float
-    alkphos: float
+    age: int = Field(ge=4, le=90)
+    total_bilirubin: float = Field(ge=0.4, le=75)
+    direct_bilirubin: float = Field(ge=0.1, le=19.7)
+    protein: float = Field(ge=63, le=2110)
+    albumin: float = Field(ge=10, le=2000)
+    agratio: float = Field(ge=10, le=4929)
+    sgpt: float = Field(ge=2.7, le=9.6)
+    sgot: float = Field(ge=0.9, le=5.5)
+    alkphos: float = Field(ge=0.3, le=2.8)
 
 
 class ParkinsonsInput(BaseModel):
-    fo: float
-    fhi: float
-    flo: float
-    jitter_percent: float
-    jitter_abs: float
-    rap: float
-    ppq: float
-    ddp: float
-    shimmer: float
-    shimmer_db: float
-    apq3: float
-    apq5: float
-    apq: float
-    dda: float
-    nhr: float
-    hnr: float
-    rpde: float
-    dfa: float
-    spread1: float
-    spread2: float
-    d2: float
-    ppe: float
+    fo: float = Field(ge=88, le=260)
+    fhi: float = Field(ge=102, le=592)
+    flo: float = Field(ge=65, le=239)
+    jitter_percent: float = Field(ge=0, le=0.03)
+    jitter_abs: float = Field(ge=0, le=0.0001)
+    rap: float = Field(ge=0, le=0.02)
+    ppq: float = Field(ge=0, le=0.02)
+    ddp: float = Field(ge=0, le=0.06)
+    shimmer: float = Field(ge=0.01, le=0.12)
+    shimmer_db: float = Field(ge=0.09, le=1.3)
+    apq3: float = Field(ge=0, le=0.06)
+    apq5: float = Field(ge=0.01, le=0.08)
+    apq: float = Field(ge=0.01, le=0.14)
+    dda: float = Field(ge=0.01, le=0.17)
+    nhr: float = Field(ge=0, le=0.31)
+    hnr: float = Field(ge=8, le=33)
+    rpde: float = Field(ge=0, le=1)
+    dfa: float = Field(ge=0.26, le=0.69)
+    spread1: float = Field(ge=0.57, le=0.83)
+    spread2: float = Field(ge=-7.96, le=-2.43)
+    d2: float = Field(ge=0.01, le=0.45)
+    ppe: float = Field(ge=1.42, le=3.67)
 
 
 @app.get("/")
@@ -150,6 +150,7 @@ def predict_cancer(data: CancerInput):
 def predict_diabetes(data: DiabetesInput):
     try:
         import pandas as pd
+        logger.info(f"Diabetes prediction received: {data}")
         features_df = pd.DataFrame([{
             'pregnancies': data.pregnancies,
             'glucose': data.glucose,
@@ -163,6 +164,7 @@ def predict_diabetes(data: DiabetesInput):
         result = "Positive (Diabetes detected)" if prediction == 1 else "Negative (No diabetes detected)"
         return {"prediction": int(prediction), "result": result}
     except Exception as e:
+        logger.error(f"Diabetes prediction error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

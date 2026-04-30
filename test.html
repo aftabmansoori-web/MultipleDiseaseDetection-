@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Backend Connection Test</h1>
+    <button onclick="testAPI()">Test API</button>
+    <pre id="result">Click button to test...</pre>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            try {
+                const data = {
+                    pregnancies: 1, glucose: 100, bp: 70, bmi: 30, pedigree: 0.5, age: 30
+                };
+                result.textContent = 'Sending: ' + JSON.stringify(data);
+                
+                const response = await axios.post('http://localhost:8000/predict/diabetes', data);
+                result.textContent = 'Success!\n' + JSON.stringify(response.data);
+            } catch (err) {
+                result.textContent = 'Error: ' + (err.response?.data?.detail || err.message);
+            }
+        }
+    </script>
+</body>
+</html>
