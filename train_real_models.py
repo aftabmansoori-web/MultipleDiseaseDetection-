@@ -88,8 +88,9 @@ for col in ['rbc', 'pc', 'pcc']:
 df['class'] = df['class'].map({'ckd': 1, 'notckd': 0})
 for col in df.columns:
     df[col] = pd.to_numeric(df[col], errors='coerce')
-df = df[df['class'].notna()]  # Keep all with class
+df = df[df['class'].notna()]
 X = df[['bp', 'sg', 'al', 'su', 'pc', 'pcc']].dropna()
+X.columns = ['bp', 'gravity', 'albumin', 'sugar', 'pus_cell', 'pus_cell_clumps']
 y = df.loc[X.index, 'class'].astype(int)
 train_and_evaluate('kidney', X, y)
 

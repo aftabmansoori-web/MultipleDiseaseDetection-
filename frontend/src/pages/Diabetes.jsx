@@ -6,8 +6,8 @@ const inputRanges = {
   pregnancies: { min: 0, max: 17, hint: '0 - 17' },
   glucose: { min: 44, max: 199, hint: '44 - 199 mg/dL' },
   bp: { min: 24, max: 122, hint: '24 - 122 mmHg' },
-  bmi: { min: 18, max: 67, hint: '18 - 67' },
-  pedigree: { min: 0.08, max: 2.42, hint: '0.08 - 2.42' },
+  bmi: { min: 18.2, max: 67.1, hint: '18.2 - 67.1' },
+  pedigree: { min: 0.078, max: 2.42, hint: '0.078 - 2.42' },
   age: { min: 21, max: 81, hint: '21 - 81 years' },
 };
 
@@ -32,8 +32,8 @@ function Diabetes() {
       pregnancies: { min: 0, max: 17 },
       glucose: { min: 44, max: 199 },
       bp: { min: 24, max: 122 },
-      bmi: { min: 18, max: 67 },
-      pedigree: { min: 0.08, max: 2.42 },
+      bmi: { min: 18.2, max: 67.1 },
+      pedigree: { min: 0.078, max: 2.42 },
       age: { min: 21, max: 81 },
     };
     const range = ranges[name];

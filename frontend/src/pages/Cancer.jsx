@@ -3,11 +3,11 @@ import { predictCancer } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  concave: { min: 7, max: 28, hint: '7 - 28' },
-  area: { min: 10, max: 39, hint: '10 - 39' },
-  radius: { min: 44, max: 189, hint: '44 - 189' },
-  perimeter: { min: 144, max: 2501, hint: '144 - 2501' },
-  concavity: { min: 0.05, max: 0.16, hint: '0.05 - 0.16' },
+  concave: { min: 6.98, max: 28.11, hint: '6.98 - 28.11' },
+  area: { min: 9.71, max: 39.28, hint: '9.71 - 39.28' },
+  radius: { min: 43.79, max: 188.5, hint: '43.79 - 188.5' },
+  perimeter: { min: 143.5, max: 2501, hint: '143.5 - 2501' },
+  concavity: { min: 0.052, max: 0.164, hint: '0.052 - 0.164' },
 };
 
 function Cancer() {
@@ -27,11 +27,11 @@ function Cancer() {
 
   const validateField = (name, value) => {
     const ranges = {
-      concave: { min: 7, max: 28 },
-      area: { min: 10, max: 39 },
-      radius: { min: 44, max: 189 },
-      perimeter: { min: 144, max: 2501 },
-      concavity: { min: 0.05, max: 0.16 },
+      concave: { min: 6.98, max: 28.11 },
+      area: { min: 9.71, max: 39.28 },
+      radius: { min: 43.79, max: 188.5 },
+      perimeter: { min: 143.5, max: 2501 },
+      concavity: { min: 0.052, max: 0.164 },
     };
     const range = ranges[name];
     if (range && (value < range.min || value > range.max)) {

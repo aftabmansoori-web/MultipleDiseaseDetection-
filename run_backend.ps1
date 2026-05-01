@@ -1,3 +1,3 @@
 $ErrorActionPreference = "SilentlyContinue"
-cd C:\Users\aftab\multiple-disease-detection
+Set-Location -Path $PSScriptRoot
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000

@@ -43,19 +43,19 @@ parkinsons_scaler = joblib.load(open(os.path.join('backend', 'parkinsons_scaler.
 
 
 class CancerInput(BaseModel):
-    concave: float = Field(ge=7, le=28)
-    area: float = Field(ge=10, le=39)
-    radius: float = Field(ge=44, le=189)
-    perimeter: float = Field(ge=144, le=2501)
-    concavity: float = Field(ge=0.05, le=0.16)
+    concave: float = Field(ge=6.98, le=28.11)
+    area: float = Field(ge=9.71, le=39.28)
+    radius: float = Field(ge=43.79, le=188.5)
+    perimeter: float = Field(ge=143.5, le=2501)
+    concavity: float = Field(ge=0.052, le=0.164)
 
 
 class DiabetesInput(BaseModel):
     pregnancies: int = Field(ge=0, le=17)
     glucose: float = Field(ge=44, le=199)
     bp: float = Field(ge=24, le=122)
-    bmi: float = Field(ge=18, le=67)
-    pedigree: float = Field(ge=0.08, le=2.42)
+    bmi: float = Field(ge=18.2, le=67.1)
+    pedigree: float = Field(ge=0.078, le=2.42)
     age: int = Field(ge=21, le=81)
 
 
@@ -76,13 +76,12 @@ class HeartInput(BaseModel):
 
 
 class KidneyInput(BaseModel):
-    bp: float = Field(ge=50, le=200)
-    gravity: float = Field(ge=1.0, le=1.03)
+    bp: float = Field(ge=50, le=120)
+    gravity: float = Field(ge=1.005, le=1.025)
     albumin: float = Field(ge=0, le=5)
     sugar: float = Field(ge=0, le=5)
-    rbc: int = Field(ge=0, le=1)
-    pbc: int = Field(ge=0, le=1)
-    pcclumps: int = Field(ge=0, le=1)
+    pus_cell: int = Field(ge=0, le=1)
+    pus_cell_clumps: int = Field(ge=0, le=1)
 
 
 class LiverInput(BaseModel):
@@ -98,28 +97,28 @@ class LiverInput(BaseModel):
 
 
 class ParkinsonsInput(BaseModel):
-    fo: float = Field(ge=88, le=260)
-    fhi: float = Field(ge=102, le=592)
-    flo: float = Field(ge=65, le=239)
-    jitter_percent: float = Field(ge=0, le=0.03)
-    jitter_abs: float = Field(ge=0, le=0.0001)
-    rap: float = Field(ge=0, le=0.02)
+    fo: float = Field(ge=88, le=261)
+    fhi: float = Field(ge=102, le=593)
+    flo: float = Field(ge=65, le=240)
+    jitter_percent: float = Field(ge=0, le=0.034)
+    jitter_abs: float = Field(ge=0, le=0.0003)
+    rap: float = Field(ge=0, le=0.022)
     ppq: float = Field(ge=0, le=0.02)
-    ddp: float = Field(ge=0, le=0.06)
-    shimmer: float = Field(ge=0.01, le=0.12)
-    shimmer_db: float = Field(ge=0.09, le=1.3)
+    ddp: float = Field(ge=0, le=0.065)
+    shimmer: float = Field(ge=0.009, le=0.12)
+    shimmer_db: float = Field(ge=0.085, le=1.31)
     apq3: float = Field(ge=0, le=0.06)
-    apq5: float = Field(ge=0.01, le=0.08)
-    apq: float = Field(ge=0.01, le=0.14)
-    dda: float = Field(ge=0.01, le=0.17)
-    nhr: float = Field(ge=0, le=0.31)
-    hnr: float = Field(ge=8, le=33)
+    apq5: float = Field(ge=0.005, le=0.08)
+    apq: float = Field(ge=0.007, le=0.14)
+    dda: float = Field(ge=0.013, le=0.17)
+    nhr: float = Field(ge=0, le=0.315)
+    hnr: float = Field(ge=8, le=34)
     rpde: float = Field(ge=0, le=1)
-    dfa: float = Field(ge=0.26, le=0.69)
-    spread1: float = Field(ge=0.57, le=0.83)
-    spread2: float = Field(ge=-7.96, le=-2.43)
-    d2: float = Field(ge=0.01, le=0.45)
-    ppe: float = Field(ge=1.42, le=3.67)
+    dfa: float = Field(ge=0.256, le=0.686)
+    spread1: float = Field(ge=0.574, le=0.826)
+    spread2: float = Field(ge=-7.965, le=-2.434)
+    d2: float = Field(ge=0.006, le=0.451)
+    ppe: float = Field(ge=1.42, le=3.68)
 
 
 @app.get("/")
@@ -204,9 +203,8 @@ def predict_kidney(data: KidneyInput):
             'gravity': data.gravity,
             'albumin': data.albumin,
             'sugar': data.sugar,
-            'rbc': data.rbc,
-            'pbc': data.pbc,
-            'pcclumps': data.pcclumps,
+            'pus_cell': data.pus_cell,
+            'pus_cell_clumps': data.pus_cell_clumps,
         }])
         features_scaled = kidney_scaler.transform(features_df)
         prediction = kidney_model.predict(features_scaled)[0]

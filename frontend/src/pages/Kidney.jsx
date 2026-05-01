@@ -3,13 +3,12 @@ import { predictKidney } from '../services/api';
 import ExplanationPanel from '../components/ExplanationPanel.jsx';
 
 const inputRanges = {
-  bp: { min: 50, max: 200, hint: '50 - 200 mmHg' },
-  gravity: { min: 1.0, max: 1.03, hint: '1.000 - 1.030' },
-  albumin: { min: 0, max: 5, hint: '0 - 5 (g/dL)' },
+  bp: { min: 50, max: 120, hint: '50 - 120 mmHg' },
+  gravity: { min: 1.005, max: 1.025, hint: '1.005 - 1.025' },
+  albumin: { min: 0, max: 5, hint: '0 - 5' },
   sugar: { min: 0, max: 5, hint: '0 - 5' },
-  rbc: { min: 0, max: 1, hint: '0 = Normal, 1 = Abnormal' },
-  pbc: { min: 0, max: 1, hint: '0 = Normal, 1 = Abnormal' },
-  pcclumps: { min: 0, max: 1, hint: '0 = Not Present, 1 = Present' },
+  pus_cell: { min: 0, max: 1, hint: '0 = Normal, 1 = Abnormal' },
+  pus_cell_clumps: { min: 0, max: 1, hint: '0 = Not Present, 1 = Present' },
 };
 
 function Kidney() {
@@ -18,9 +17,8 @@ function Kidney() {
     gravity: 1.015,
     albumin: 0,
     sugar: 0,
-    rbc: 0,
-    pbc: 0,
-    pcclumps: 0,
+    pus_cell: 0,
+    pus_cell_clumps: 0,
   });
   const [errors, setErrors] = useState({});
   const [result, setResult] = useState(null);
@@ -31,13 +29,12 @@ function Kidney() {
 
   const validateField = (name, value) => {
     const ranges = {
-      bp: { min: 50, max: 200 },
-      gravity: { min: 1.0, max: 1.03 },
+      bp: { min: 50, max: 120 },
+      gravity: { min: 1.005, max: 1.025 },
       albumin: { min: 0, max: 5 },
       sugar: { min: 0, max: 5 },
-      rbc: { min: 0, max: 1 },
-      pbc: { min: 0, max: 1 },
-      pcclumps: { min: 0, max: 1 },
+      pus_cell: { min: 0, max: 1 },
+      pus_cell_clumps: { min: 0, max: 1 },
     };
     const range = ranges[name];
     if (range && (value < range.min || value > range.max)) {
@@ -128,22 +125,15 @@ function Kidney() {
             <div className="range-hint"><span className={errors.sugar ? 'text-error' : ''}>{errors.sugar || `Range: ${inputRanges.sugar.hint}`}</span></div>
           </div>
           <div className="form-group">
-            <label>Red Blood Cells</label>
-            <select name="rbc" value={formData.rbc} onChange={handleChange}>
-              <option value={0}>Normal</option>
-              <option value={1}>Abnormal</option>
-            </select>
-          </div>
-          <div className="form-group">
-            <label>Pus Cells</label>
-            <select name="pbc" value={formData.pbc} onChange={handleChange}>
+            <label>Pus Cell</label>
+            <select name="pus_cell" value={formData.pus_cell} onChange={handleChange}>
               <option value={0}>Normal</option>
               <option value={1}>Abnormal</option>
             </select>
           </div>
           <div className="form-group">
             <label>Pus Cell Clumps</label>
-            <select name="pcclumps" value={formData.pcclumps} onChange={handleChange}>
+            <select name="pus_cell_clumps" value={formData.pus_cell_clumps} onChange={handleChange}>
               <option value={0}>Not Present</option>
               <option value={1}>Present</option>
             </select>

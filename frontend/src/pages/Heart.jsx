@@ -32,7 +32,7 @@ function Heart() {
     oldpeak: 1.1,
     slope: 2,
     ca: 1,
-    thal: 5,
+    thal: 6,
   });
   const [errors, setErrors] = useState({});
   const [result, setResult] = useState(null);
@@ -134,10 +134,10 @@ function Heart() {
           <div className="form-group">
             <label>Chest Pain Type</label>
             <select name="chest_pain" value={formData.chest_pain} onChange={handleChange}>
-              <option value={0}>Typical Angina</option>
-              <option value={1}>Atypical Angina</option>
-              <option value={2}>Non-Anginal Pain</option>
-              <option value={3}>Asymptomatic</option>
+              <option value={1}>Typical Angina</option>
+              <option value={2}>Atypical Angina</option>
+              <option value={3}>Non-Anginal Pain</option>
+              <option value={4}>Asymptomatic</option>
             </select>
           </div>
           <div className="form-group">
@@ -169,7 +169,8 @@ function Heart() {
             <label>ECG Result</label>
             <select name="ecg" value={formData.ecg} onChange={handleChange}>
               <option value={0}>Normal</option>
-              <option value={1}>Abnormal</option>
+              <option value={1}>ST-T Wave Abnormality</option>
+              <option value={2}>Left Ventricular Hypertrophy</option>
             </select>
           </div>
           <div className="form-group">
@@ -198,9 +199,9 @@ function Heart() {
           <div className="form-group">
             <label>ST Segment Slope</label>
             <select name="slope" value={formData.slope} onChange={handleChange}>
-              <option value={0}>Flat</option>
               <option value={1}>Up-sloping</option>
-              <option value={2}>Down-sloping</option>
+              <option value={2}>Flat</option>
+              <option value={3}>Down-sloping</option>
             </select>
           </div>
           <div className="form-group">
@@ -215,10 +216,9 @@ function Heart() {
           <div className="form-group">
             <label>Thalassemia</label>
             <select name="thal" value={formData.thal} onChange={handleChange}>
-              <option value={0}>Normal</option>
-              <option value={1}>Fixed Defect</option>
-              <option value={2}>Reversible Defect</option>
-              <option value={3}>Not known</option>
+              <option value={3}>Normal</option>
+              <option value={6}>Fixed Defect</option>
+              <option value={7}>Reversible Defect</option>
             </select>
           </div>
         </div>
